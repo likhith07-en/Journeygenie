@@ -1,0 +1,295 @@
+
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.dark ::-webkit-scrollbar-track {
+    background: #2d3748;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 6px;
+    border: 3px solid #f1f1f1;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: #4a5568;
+    border-color: #2d3748;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #718096;
+}
+
+/* Custom Animations */
+@keyframes genie-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+    from { transform: scale(0.95); }
+    to { transform: scale(1); }
+}
+
+.page-transition {
+  animation: genie-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.modal-backdrop-transition {
+    animation: fade-in 0.3s ease-out both;
+}
+
+.modal-content-transition {
+    animation: fade-in 0.3s ease-out 0.1s both, scale-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+}
+
+/* Animation classes for welcome page from Tailwind Play */
+.animate-fade-in-down {
+  animation: fade-in-down 0.5s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+@keyframes fade-in-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Genie Effects --- */
+
+/* Genie background effect for Welcome page */
+@keyframes background-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.genie-background {
+    background: linear-gradient(-45deg, #4f46e5, #7c3aed, #6366f1, #8b5cf6);
+    background-size: 400% 400%;
+    animation: background-pan 15s ease infinite;
+}
+
+/* Sparkles for welcome page */
+@keyframes sparkle-anim {
+    0%, 100% { transform: scale(0); opacity: 0.2; }
+    50% { transform: scale(1.2); opacity: 1; }
+    99% { transform: scale(1); opacity: 0; }
+}
+
+.sparkle {
+    position: absolute;
+    background-color: white;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+    animation: sparkle-anim 3s infinite;
+    will-change: transform, opacity;
+}
+
+/* Button click ripple effect */
+.genie-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.genie-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 50%;
+    transform: scale(1, 1) translate(-50%, -50%);
+    transform-origin: 50% 50%;
+}
+
+.genie-button:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0) translate(-50%, -50%);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(30, 30) translate(-50%, -50%);
+        opacity: 0;
+    }
+}
+
+/* --- Travel Loader --- */
+@keyframes fade-in-breathe {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes suitcase-breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes fall-into-suitcase {
+    0% {
+        transform: translateY(-50px) rotate(-15deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    90% {
+        transform: translateY(80px) rotate(10deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(90px) rotate(15deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.travel-loader-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: opacity 0.3s;
+}
+
+.dark .travel-loader-overlay {
+    background-color: rgba(17, 24, 39, 0.8);
+}
+
+.travel-loader-content {
+    text-align: center;
+}
+
+.travel-loader-svg {
+    width: 250px;
+    max-width: 60vw;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.suitcase-group {
+    transform-origin: center;
+    animation: suitcase-breathe 4s ease-in-out infinite;
+}
+
+.falling-icon {
+    font-size: 30px;
+    opacity: 0;
+    transform-origin: center;
+    animation: fall-into-suitcase 3s ease-in infinite;
+}
+
+.falling-icon-1 { animation-delay: 0s; }
+.falling-icon-2 { animation-delay: 0.5s; }
+.falling-icon-3 { animation-delay: 1s; }
+.falling-icon-4 { animation-delay: 1.5s; }
+
+.loading-message {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #4b5563;
+    animation: fade-in-breathe 2.5s ease-in-out infinite;
+}
+.dark .loading-message {
+    color: #d1d5db;
+}
+
+/* Custom Map Markers */
+.custom-marker-container .map-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.custom-marker-container .itinerary-marker {
+    background-color: #6366f1; /* indigo-500 */
+}
+
+.custom-marker-container .attraction-marker {
+    background-color: #f59e0b; /* amber-500 */
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* --- Input Fixes --- */
+/* Ensure date picker icon is visible in light and dark mode */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    /* Invert the default black icon to a mid-gray for light mode */
+    filter: invert(30%);
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+    /* Invert the default black icon to white for dark mode */
+    filter: invert(100%);
+}
